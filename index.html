@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1B2E7A">
+<title>AMED - Apprendre chaque jour</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#EEF4FF;color:#17234f}
+header{background:#1B2E7A;color:white;padding:25px 20px;border-radius:0 0 25px 25px}
+header h1{font-size:30px;margin:0}
+header p{margin:8px 0 0;font-size:14px}
+main{padding:20px;max-width:650px;margin:auto}
+h2{font-size:21px}
+select{width:100%;padding:14px;border:1px solid #ccd4eb;border-radius:12px;background:white;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.subject{background:white;border:0;border-radius:16px;padding:20px 12px;text-align:left;box-shadow:0 3px 12px #1b2e7a12;color:#17234f;font-size:15px;font-weight:bold;min-height:95px}
+.subject span{display:block;font-size:25px;margin-bottom:10px}
+button{cursor:pointer}
+.panel{background:white;border-radius:16px;padding:18px;margin-top:20px}
+nav{display:flex;justify-content:space-around;background:white;padding:14px 5px;position:sticky;bottom:0;box-shadow:0 -3px 12px #0001}
+nav button{border:0;background:none;color:#1B2E7A;font-weight:bold}
+.small{color:#68718c;font-size:13px}
+#content{margin-top:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>📘 AMED</h1>
+<p>Apprendre, maîtriser, évoluer et découvrir.</p>
+</header>
+<main>
+<section id="home">
+<div class="panel">
+<h2>Bienvenue sur AMED 👋</h2>
+<p>Ton espace pour apprendre et progresser chaque jour.</p>
+<label for="classe">Ma classe</label>
+<select id="classe">
+<option>Seconde C</option>
+<option>Seconde A</option>
+<option>Seconde D</option>
+<option>Première A</option>
+<option>Première C</option>
+<option>Première D</option>
+<option>Terminale A</option>
+<option>Terminale C</option>
+<option>Terminale D</option>
+</select>
+</div>
+<h2>Mes matières</h2>
+<div class="grid">
+<button class="subject" onclick="ouvrir('Mathématiques')"><span>📐</span>Mathématiques</button>
+<button class="subject" onclick="ouvrir('Physique-Chimie')"><span>⚗️</span>Physique-Chimie</button>
+<button class="subject" onclick="ouvrir('SVT')"><span>🌱</span>SVT</button>
+<button class="subject" onclick="ouvrir('Français')"><span>📚</span>Français</button>
+<button class="subject" onclick="ouvrir('Anglais')"><span>🌍</span>Anglais</button>
+<button class="subject" onclick="ouvrir('Histoire-Géographie')"><span>🗺️</span>Histoire-Géographie</button>
+</div>
+<div id="content"></div>
+</section>
+</main>
+<nav>
+<button onclick="accueil()">🏠 Accueil</button>
+<button onclick="planning()">📅 Planning</button>
+<button onclick="profil()">👤 Profil</button>
+</nav>
+<script>
+function ouvrir(matiere){
+document.getElementById('content').innerHTML=
+'<div class="panel"><h2>'+matiere+'</h2><p>Choisis ton outil de travail :</p><p>📖 Cours complet</p><p>📝 Résumé de cours</p><p>✏️ Exercices d’application</p><p>✅ Correction détaillée</p><p class="small">Les contenus pédagogiques seront ajoutés progressivement.</p></div>';
+}
+function accueil(){
+document.getElementById('content').innerHTML='';
+window.scrollTo(0,0);
+}
+function planning(){
+document.getElementById('content').innerHTML='<div class="panel"><h2>📅 Mon planning</h2><p>Ton espace de révision sera bientôt disponible.</p></div>';
+}
+function profil(){
+document.getElementById('content').innerHTML='<div class="panel"><h2>👤 Mon profil</h2><p>Mode invité</p><p>Classe : '+document.getElementById('classe').value+'</p></div>';
+}
+</script>
+</body>
+</html>
